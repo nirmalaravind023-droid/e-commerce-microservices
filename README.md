@@ -1,20 +1,20 @@
 # E-Commerce Microservices Platform
 
-A scalable, distributed e-commerce platform built with microservices architecture using FastAPI and Nest.js, containerized with Docker and orchestrated with Kubernetes (k3s).
+An e-commerce project exploring microservices with FastAPI and NestJS, Docker and Kubernetes (k3s).
 
-## 🏗️ Architecture Overview
+## Architecture Overview
 
 | Service | Example Name | Use Case | Stack | Container | Kubernetes |
 |---------|--------------|----------|-------|-----------|------------|
-| **Auth** | `auth-service` | Users, login, profile, roles, permissions | FastAPI / PostgreSQL / Redis | ✅ Dockerized | ✅ k3s Deployed |
-| **Product** | `product-service` | Catalog, inventory, pricing, stock | FastAPI / PostgreSQL | ✅ Dockerized | ✅ k3s Deployed |
-| **Orders** | `order-service` | Checkout, cart, purchases, order history | Nest.js / PostgreSQL | ✅ Dockerized | ✅ k3s Deployed |
-| **Payment** | `payment-service` | Payment processing, invoices | Nest.js / PostgreSQL | ✅ Dockerized | ✅ k3s Deployed |
-| **Reviews** | `review-service` | Star ratings, user comments | FastAPI / MongoDB | ✅ Dockerized | ✅ k3s Deployed |
-| **Notifications** | `notification-service` | Email/SMS/push notifications | Nest.js / PostgreSQL | ✅ Dockerized | ✅ k3s Deployed |
-| **AI/ML** | `ai-service` | Recommendations, search, predictions | FastAPI / MongoDB | ✅ Dockerized | ✅ k3s Deployed |
+| **Auth** | `auth-service` | Users, login, profile, roles, permissions | FastAPI / PostgreSQL / Redis | Docker | k3s configuration |
+| **Product** | `product-service` | Catalog, inventory, pricing, stock | FastAPI / PostgreSQL | Docker | k3s configuration |
+| **Orders** | `order-service` | Checkout, cart, purchases, order history | Nest.js / PostgreSQL | Docker | k3s configuration |
+| **Payment** | `payment-service` | Payment processing, invoices | Nest.js / PostgreSQL | Docker | k3s configuration |
+| **Reviews** | `review-service` | Star ratings, user comments | FastAPI / MongoDB | Docker | k3s configuration |
+| **Notifications** | `notification-service` | Email/SMS/push notifications | Nest.js / PostgreSQL | Docker | k3s configuration |
+| **AI/ML** | `ai-service` | Recommendations, search, predictions | FastAPI / MongoDB | Docker | k3s configuration |
 
-## 🚀 Services Details
+## Services Details
 
 ### 1. Auth Service (`auth-service`)
 - **Authentication**: JWT-based authentication with refresh tokens
@@ -67,7 +67,7 @@ A scalable, distributed e-commerce platform built with microservices architectur
 - **Container**: ML-optimized Python image
 - **K8s**: GPU support configuration (if available)
 
-## 🐳 Docker Implementation
+## Docker Implementation
 
 ## Each service includes a optimized `Dockerfile`:
 
@@ -98,7 +98,7 @@ COPY package*.json ./
 CMD ["node", "dist/main"]
 ```
 
-### ☸️ Kubernetes (k3s) Implementation
+### Kubernetes (k3s) Implementation
 
 ## Cluster Architecture
 ```mermaid
@@ -164,7 +164,7 @@ spec:
             cpu: "500m"
 ```
 
-### 🔄 Communication Flow: User Places Order
+### Communication Flow: User Places Order
 
 ## Synchronous Communication (gRPC)
 ```mermaid
@@ -197,7 +197,7 @@ sequenceDiagram
     OrderService->>RabbitMQ: Publish "Order Confirmed" event
     RabbitMQ->>ProductService: Deliver event for inventory finalization
 ```
-### 🚀 Deployment Workflow
+### Deployment Workflow
 
 ## 1. Local Development
 ```
@@ -242,7 +242,7 @@ kubectl logs -f deployment/auth-service -n ecommerce
 kubectl top pods -n ecommerce
 ```
 
-### 🛠️ Technology Stack
+### Technology Stack
 - **Containerization: Docker, Docker Compose
 
 - **Orchestration: Kubernetes (k3s)
@@ -259,7 +259,7 @@ kubectl top pods -n ecommerce
 
 - **Authentication: JWT with role-based access control
 
-### 📦 Project Structure
+### Project Structure
 ```
 ecommerce-microservices/
 ├── services/
@@ -282,7 +282,7 @@ ecommerce-microservices/
 └── README.md
 ```
 
-### 📊 Kubernetes Features Implemented
+### Kubernetes Features Implemented
 - ✅ Multi-container pods with sidecar patterns
 
 - ✅ ConfigMaps & Secrets for environment configuration
@@ -301,7 +301,7 @@ ecommerce-microservices/
 
 - ✅ StatefulSets for stateful services
 
-### 🚀 Getting Started
+### Getting Started
 
 ## Prerequisites
 - 🐳 Docker Desktop
@@ -335,7 +335,7 @@ kubectl get ingress -n ecommerce
 kubectl port-forward svc/auth-service 8000:8000 -n ecommerce
 ```
 
-### 🔒 Production Considerations
+### Production Considerations
 - SSL/TLS termination at ingress
 
 - Network policies for service isolation
@@ -350,7 +350,7 @@ kubectl port-forward svc/auth-service 8000:8000 -n ecommerce
 
 - CI/CD pipeline for automated deployments
 
-### 📈 Performance Optimizations
+### Performance Optimizations
 - Connection pooling for databases
 
 - gRPC load balancing with service mesh
